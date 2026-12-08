@@ -29,6 +29,19 @@ dependencies = [
 cuda = ["flash-linear-attention==0.5.2", "kernels==0.16.1"]
 mac = ["mlx-lm==0.31.3"]
 
+# CPU-only torch: upstream's default PyPI Linux wheels hard-depend on the
+# nvidia-*/cuda-* bundle and triton, several GB of GPU libraries a CPU-only
+# host never uses. This branch is upstream v1.4.1 plus this block and the
+# matching uv.lock, so uv2nix can build the engine without that bundle.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+torchvision = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
 [project.urls]
 Homepage = "https://jeffhub.ai"
 Documentation = "https://jeffhub.ai/docs"
